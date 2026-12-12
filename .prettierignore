@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+coverage
+package-lock.json
+apps/server
+fixtures/**/*.pdf
+# Hand-written by the team; the source of truth is not reformatted by tooling.
+SPEC.md
+Spec2.md
+SAHA_Repository_Audit.md

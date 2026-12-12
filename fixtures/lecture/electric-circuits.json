@@ -1,0 +1,18 @@
+{
+  "title": "Electric circuits",
+  "lines": [
+    "Good morning. Today we start the chapter on electric circuits.",
+    "An electric current is a flow of charge through a conductor, like a copper wire.",
+    "We measure current in amperes, using an instrument called an ammeter.",
+    "For charge to flow, we need a closed path. We call this path a circuit.",
+    "So what happens to the bulb if I open the switch?",
+    "If the switch is open, the path is broken and no current flows. The bulb stays off.",
+    "The push that drives charge around the circuit is the potential difference, measured in volts.",
+    "Every component resists the flow a little. This is its resistance, measured in ohms.",
+    "Ohm's law connects the three: V equals I times R.",
+    "So if the resistance stays the same and we double the voltage, the current also doubles.",
+    "When resistors are joined end to end in series, their resistances add up.",
+    "When they are connected side by side in parallel, the total resistance becomes smaller.",
+    "For homework, read the first page of the chapter and try the two questions at the end."
+  ]
+}

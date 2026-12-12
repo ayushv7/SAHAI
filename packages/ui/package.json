@@ -1,0 +1,24 @@
+{
+  "name": "@saha/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./motion": "./src/motion.ts",
+    "./MotionLevelProvider": "./src/MotionLevelProvider.tsx",
+    "./theme": "./src/theme.ts",
+    "./pointer": "./src/pointer.ts",
+    "./styles/*": "./styles/*",
+    "./captions": "./src/captions.ts",
+    "./toast": "./src/toast.ts",
+    "./Toaster": "./src/Toaster.tsx",
+    "./CountUp": "./src/CountUp.tsx",
+    "./format": "./src/format.ts",
+    "./SpeechBadge": "./src/SpeechBadge.tsx",
+    "./microphone": "./src/microphone.ts",
+    "./wavEncoder": "./src/wavEncoder.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

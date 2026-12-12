@@ -1,0 +1,122 @@
+{
+  "chapter": "Ohm's Law and Circuits (canonical DiagramVoice example)",
+  "pdf_sha256": "85e15d01e5ddf01a6cb9ba8ba949a636d52dde9f5a28103531bac6c775b9620c",
+  "note": "Canonical Ohm's Law circuit from the presentation: battery (6 V), resistor R1 (10 ohms), and voltmeter across R1 have teacher-verified labels and connections, while the ammeter label ('A ?') and its connecting links are uncertain (confidence < 0.80) until checked by a teacher.",
+  "diagrams": [
+    {
+      "id": "ohms-law-circuit",
+      "title": "Ohm's Law circuit with 6 V battery, resistor R1, ammeter and voltmeter",
+      "page": 2,
+      "domain": "circuit",
+      "origin": "ocr-checked",
+      "summary": "A 6 V battery, resistor R1 (10 ohms) and an ammeter in a series loop, with a voltmeter connected in parallel across R1. The ammeter label is unverified.",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "label": "Battery, 6 V",
+          "label_short": "6 V",
+          "x": 15,
+          "y": 50,
+          "verified": true,
+          "page": 1,
+          "detail": "A 6 V battery pushes electric current through resistor R1 (10 ohms) in a closed circuit loop.",
+          "ocr_text": "6 V",
+          "confidence": 0.96,
+          "verification_state": "teacher-verified"
+        },
+        {
+          "id": "r1",
+          "kind": "resistor",
+          "label": "Resistor R1, 10 Ω",
+          "label_short": "R1 = 10 Ω",
+          "x": 50,
+          "y": 20,
+          "verified": true,
+          "page": 1,
+          "detail": "Resistor R1 limits the current flowing in the circuit.",
+          "ocr_text": "R1 10 ohm",
+          "confidence": 0.94,
+          "verification_state": "teacher-verified"
+        },
+        {
+          "id": "voltmeter",
+          "kind": "voltmeter",
+          "label": "Voltmeter (across R1)",
+          "label_short": "V",
+          "x": 50,
+          "y": 50,
+          "verified": true,
+          "page": 1,
+          "detail": "A voltmeter is connected in parallel across resistor R1 to measure potential difference.",
+          "ocr_text": "V",
+          "confidence": 0.93,
+          "verification_state": "teacher-verified"
+        },
+        {
+          "id": "ammeter",
+          "kind": "ammeter",
+          "label": "Ammeter (label: \"A ?\")",
+          "label_short": "A ?",
+          "x": 85,
+          "y": 50,
+          "verified": false,
+          "page": 1,
+          "detail": "An ammeter is connected in series with the battery and resistor R1 to measure current.",
+          "ocr_text": "A ?",
+          "confidence": 0.62,
+          "verification_state": "ocr-checked"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "battery",
+          "target": "r1",
+          "via": [[15, 20]],
+          "connection_type": "series",
+          "direction": "loop",
+          "confidence": 0.95,
+          "verified": true,
+          "verification_state": "teacher-verified"
+        },
+        {
+          "id": "e2",
+          "source": "r1",
+          "target": "voltmeter",
+          "via": [[35, 35]],
+          "connection_type": "parallel across R1",
+          "direction": "across",
+          "confidence": 0.92,
+          "verified": true,
+          "verification_state": "teacher-verified"
+        },
+        {
+          "id": "e3",
+          "source": "r1",
+          "target": "ammeter",
+          "via": [[85, 20]],
+          "connection_type": "series (pending ammeter review)",
+          "direction": "loop",
+          "confidence": 0.62,
+          "verified": false,
+          "verification_state": "ocr-checked"
+        },
+        {
+          "id": "e4",
+          "source": "ammeter",
+          "target": "battery",
+          "via": [
+            [85, 80],
+            [15, 80]
+          ],
+          "connection_type": "series return (pending ammeter review)",
+          "direction": "loop",
+          "confidence": 0.6,
+          "verified": false,
+          "verification_state": "ocr-checked"
+        }
+      ]
+    }
+  ]
+}

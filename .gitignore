@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+apps/server/data/
+playwright-report/
+test-results/
+.e2e-data/

@@ -1,0 +1,26 @@
+{
+  "chapter": "Ohm's Law and Circuits",
+  "pdf_sha256": "85e15d01e5ddf01a6cb9ba8ba949a636d52dde9f5a28103531bac6c775b9620c",
+  "answers": [
+    {
+      "id": "ohms-resistor-role",
+      "question": "What does resistor R1 do in this circuit?",
+      "variants": [
+        "Explain resistor R1",
+        "What is connected to resistor R1?",
+        "How do voltmeter and battery connect to R1?"
+      ],
+      "answer": "Resistor R1 limits the current flowing in the circuit. A 6 V battery pushes electric current through resistor R1 (10 ohms) in a closed circuit loop, and a voltmeter is connected in parallel across resistor R1 to measure potential difference.",
+      "pages": [1],
+      "modes": {
+        "simpler": "Resistor R1 slows down the flow of current. The 6 V battery drives current through R1, and the voltmeter measures voltage across R1.",
+        "example": "When the potential difference across R1 is 6 V and R1 is 10 ohms, the current equals 0.6 amperes.",
+        "steps": [
+          "The 6 V battery supplies potential difference in the closed loop.",
+          "Resistor R1 (10 ohms) limits the electric current.",
+          "The voltmeter connects in parallel across R1 to read potential difference."
+        ]
+      }
+    }
+  ]
+}

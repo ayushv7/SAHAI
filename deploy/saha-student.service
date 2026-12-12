@@ -1,0 +1,21 @@
+[Unit]
+Description=SAHA Student Server (LAN :8000)
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=saha
+Group=saha
+WorkingDirectory=/opt/saha/apps/server
+EnvironmentFile=/opt/saha/apps/server/.env
+ExecStart=/opt/saha/apps/server/.venv/bin/saha-server
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/saha/apps/server/data
+
+[Install]
+WantedBy=multi-user.target

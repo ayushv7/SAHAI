@@ -1,0 +1,857 @@
+/* ==========================================================================
+   Google Material Design 3 (M3) Interface Theme + Shared Component Styles
+   Applies M3 design roles when <html data-ui-style="m3">, with overflow-safe
+   spacing, responsive containment, and preserved PDF/DOCX source fidelity.
+   ========================================================================== */
+
+html[data-ui-style='m3'] *,
+html[data-ui-style='m3'] *::before,
+html[data-ui-style='m3'] *::after {
+  box-sizing: border-box;
+}
+
+html[data-ui-style='m3'] {
+  overflow-x: clip;
+  --paper: var(--md-sys-color-surface, #f7faf8);
+  --sheet: var(--md-sys-color-surface-container-low, #f1f4f2);
+  --surface: var(--md-sys-color-surface-container, #ebeef0);
+  --ink: var(--md-sys-color-on-surface, #171d1c);
+  --slate: var(--md-sys-color-on-surface-variant, #3f4946);
+  --rule: var(--md-sys-color-outline-variant, #bec9c5);
+  --rule-strong: var(--md-sys-color-outline, #6f7976);
+  --teal: var(--md-sys-color-primary, #006a5c);
+  --teal-ink: var(--md-sys-color-primary, #006a5c);
+  --teal-wash: var(--md-sys-color-primary-container, #9df2e1);
+  --on-teal: var(--md-sys-color-on-primary, #ffffff);
+  --orange: var(--md-sys-color-tertiary, #446278);
+  --orange-wash: var(--md-sys-color-tertiary-container, #c7e7ff);
+  --orange-strong: var(--md-sys-color-error, #ba1a1a);
+  --on-orange: var(--md-sys-color-on-tertiary, #ffffff);
+  --focus: var(--md-sys-color-primary, #006a5c);
+  --focus-halo: color-mix(in srgb, var(--md-sys-color-primary, #006a5c) 26%, transparent);
+
+  --font-display: 'Roboto Flex', 'Roboto', system-ui, sans-serif;
+  --font-body: 'Roboto', system-ui, -apple-system, sans-serif;
+
+  --radius: var(--md-sys-shape-corner-medium, 12px);
+  --radius-sheet: var(--md-sys-shape-corner-large, 16px);
+  --radius-pill: var(--md-sys-shape-corner-full, 9999px);
+
+  --shadow-sheet:
+    0 1px 2px color-mix(in srgb, var(--md-sys-color-scrim, #000) 10%, transparent),
+    0 1px 3px 1px color-mix(in srgb, var(--md-sys-color-scrim, #000) 6%, transparent);
+  --shadow-lift:
+    0 4px 8px 3px color-mix(in srgb, var(--md-sys-color-scrim, #000) 12%, transparent),
+    0 1px 3px color-mix(in srgb, var(--md-sys-color-scrim, #000) 10%, transparent);
+}
+
+html[data-ui-style='m3'][data-dyslexia='true'] {
+  --font-body: 'Atkinson Hyperlegible', 'Roboto', system-ui, sans-serif;
+}
+
+html[data-ui-style='m3'] body {
+  overflow-x: clip;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-body);
+  transition:
+    background-color var(--md-sys-motion-duration-medium, 250ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--md-sys-motion-duration-medium, 250ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html[data-ui-style='m3'] h1,
+html[data-ui-style='m3'] h2,
+html[data-ui-style='m3'] h3,
+html[data-ui-style='m3'] h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Layout Containment (Prevent Horizontal Overflow Everywhere) ---------- */
+html[data-ui-style='m3'] .app__main,
+html[data-ui-style='m3'] .app__content,
+html[data-ui-style='m3'] .page,
+html[data-ui-style='m3'] .section,
+html[data-ui-style='m3'] .form,
+html[data-ui-style='m3'] .field,
+html[data-ui-style='m3'] .settings-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-ui-style='m3'] .settings-panel {
+  width: 100%;
+  max-width: 54rem;
+  gap: var(--space-5);
+}
+
+html[data-ui-style='m3'] .button-row,
+html[data-ui-style='m3'] .diagram-card__controls,
+html[data-ui-style='m3'] .inline-diagram__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+html[data-ui-style='m3'] .diagram-health {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+
+html[data-ui-style='m3'] .page-view__page {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Shared SAHA M3 Component Primitive Styles (Active + Showcase) ---------- */
+.m3-control-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  max-width: 100%;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.m3-control-row__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.m3-field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.m3-slider-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.m3-slider-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.m3-slider-field__val {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal-ink);
+  white-space: nowrap;
+}
+
+/* Padding keeps MUI Slider 20x28 pill thumb strictly inside card bounds at 0% & 100% */
+.m3-slider-wrap {
+  padding-inline: 12px;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.m3-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  border: 1px solid var(--md-sys-color-outline, var(--rule-strong));
+  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-lowest, var(--paper));
+  overflow: hidden;
+}
+
+.m3-segmented__btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-right: 1px solid var(--md-sys-color-outline-variant, var(--rule));
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant, var(--slate));
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+}
+
+.m3-segmented__btn:last-child {
+  border-right: 0;
+}
+
+.m3-segmented__btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface, #000) 8%, transparent);
+}
+
+.m3-segmented__btn.is-selected {
+  background: var(--md-sys-color-secondary-container, var(--teal-wash));
+  color: var(--md-sys-color-on-secondary-container, var(--teal-ink));
+  font-weight: 600;
+}
+
+.m3-segmented__btn:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary, var(--focus));
+  outline-offset: -3px;
+}
+
+.m3-file-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--md-sys-color-outline, var(--rule-strong));
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-lowest, var(--paper));
+}
+
+.m3-file-picker__native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.m3-file-picker__name {
+  font-size: 0.9rem;
+  color: var(--md-sys-color-on-surface-variant, var(--slate));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Shell Navigation: M3 Navigation Drawer / Rail & Bottom NavigationBar ---------- */
+html[data-ui-style='m3'] .app__sidebar {
+  background: var(--md-sys-color-surface-container-low);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+}
+
+html[data-ui-style='m3'] .sidebar__brand {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+html[data-ui-style='m3'] .sidebar__link {
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  margin: 2px 6px;
+  min-height: 48px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  transition:
+    background-color var(--md-sys-motion-duration-short, 150ms)
+      var(--md-sys-motion-easing-emphasized, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--md-sys-motion-duration-short, 150ms)
+      var(--md-sys-motion-easing-emphasized, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html[data-ui-style='m3'] .sidebar__link:hover {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+html[data-ui-style='m3'] .sidebar__link.active,
+html[data-ui-style='m3'] .sidebar__link[aria-current='page'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 600;
+}
+
+html[data-ui-style='m3'] .sidebar__link.active::before,
+html[data-ui-style='m3'] .sidebar__link[aria-current='page']::before {
+  display: none;
+}
+
+html[data-ui-style='m3'] .profile-card {
+  background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  padding: 12px;
+}
+
+html[data-ui-style='m3'] .profile-card__icon {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Sticky TopAppBar */
+html[data-ui-style='m3'] .topbar {
+  background: var(--md-sys-color-surface-container-low);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  backdrop-filter: none;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+/* Bottom NavigationBar on mobile */
+html[data-ui-style='m3'] .tabbar {
+  background: var(--md-sys-color-surface-container);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: none;
+}
+
+html[data-ui-style='m3'] .tabbar__link {
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+html[data-ui-style='m3'] .tabbar__link[aria-current='page'] {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+
+html[data-ui-style='m3'] .tabbar__indicator {
+  top: 5px;
+  bottom: auto;
+  height: 30px;
+  left: 16%;
+  width: 68%;
+  transform: none;
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  background: var(--md-sys-color-secondary-container);
+  z-index: -1;
+}
+
+/* ---------- M3 Buttons, Pill Hierarchy, Inputs & Choice Lists ---------- */
+html[data-ui-style='m3'] .button {
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  min-height: 40px;
+  padding: 8px 18px;
+  max-width: 100%;
+  transition:
+    background-color var(--md-sys-motion-duration-short, 150ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    box-shadow var(--md-sys-motion-duration-short, 150ms)
+      var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html[data-ui-style='m3'] .button:hover:not(:disabled) {
+  box-shadow: var(--shadow-sheet);
+}
+
+html[data-ui-style='m3'] .button--compact {
+  min-height: 34px;
+  padding: 6px 14px;
+}
+
+html[data-ui-style='m3'] .button--secondary {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: 1px solid transparent;
+}
+
+html[data-ui-style='m3'] .button--secondary:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--md-sys-color-on-secondary-container) 8%,
+    var(--md-sys-color-secondary-container)
+  );
+}
+
+html[data-ui-style='m3'] .button--ghost,
+html[data-ui-style='m3'] .link-button {
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+}
+
+html[data-ui-style='m3'] .icon-button {
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  border-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+html[data-ui-style='m3'] .icon-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  color: var(--md-sys-color-on-surface);
+}
+
+html[data-ui-style='m3'] input[type='text'],
+html[data-ui-style='m3'] input[type='search'],
+html[data-ui-style='m3'] input[type='password'],
+html[data-ui-style='m3'] input[type='number'],
+html[data-ui-style='m3'] textarea {
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  border: 1px solid var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  max-width: 100%;
+}
+
+html[data-ui-style='m3'] input:focus-visible,
+html[data-ui-style='m3'] select:focus-visible,
+html[data-ui-style='m3'] textarea:focus-visible,
+html[data-ui-style='m3'] button:focus-visible,
+html[data-ui-style='m3'] a:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- M3 Cards, Containers, Radio/Checkbox Chips & Accordion Panels ---------- */
+html[data-ui-style='m3'] .card,
+html[data-ui-style='m3'] .section-card,
+html[data-ui-style='m3'] .pathway-card,
+html[data-ui-style='m3'] .pathway-option,
+html[data-ui-style='m3'] .entry,
+html[data-ui-style='m3'] .tool,
+html[data-ui-style='m3'] .chapter-row,
+html[data-ui-style='m3'] .lesson-card,
+html[data-ui-style='m3'] .quiz-card,
+html[data-ui-style='m3'] .quiz,
+html[data-ui-style='m3'] .idea,
+html[data-ui-style='m3'] .diagram-card,
+html[data-ui-style='m3'] .inline-diagram,
+html[data-ui-style='m3'] .interactive-diagram,
+html[data-ui-style='m3'] .tutor-exchange,
+html[data-ui-style='m3'] .exchange,
+html[data-ui-style='m3'] .source-pane,
+html[data-ui-style='m3'] .devices,
+html[data-ui-style='m3'] .isl,
+html[data-ui-style='m3'] .arch,
+html[data-ui-style='m3'] .hero,
+html[data-ui-style='m3'] .why__item,
+html[data-ui-style='m3'] .comfort-checkin,
+html[data-ui-style='m3'] .voice-nav__panel,
+html[data-ui-style='m3'] .diagram-cloud-panel {
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: var(--shadow-sheet);
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-ui-style='m3'] .why__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+html[data-ui-style='m3'] .record-list > li,
+html[data-ui-style='m3'] .quiz__option,
+html[data-ui-style='m3'] .demo-mode__panel,
+html[data-ui-style='m3'] .network__panel,
+html[data-ui-style='m3'] .retrieval {
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  background: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+html[data-ui-style='m3'] .status {
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+html[data-ui-style='m3'] .status--error {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-color: var(--md-sys-color-error);
+}
+
+html[data-ui-style='m3'] .status--warning {
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+  border-color: var(--md-sys-color-warning);
+}
+
+html[data-ui-style='m3'] .status--success {
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+  border-color: var(--md-sys-color-success);
+}
+
+html[data-ui-style='m3'] .diagram__viewport,
+html[data-ui-style='m3'] .diagram__overview {
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+html[data-ui-style='m3'] .diagram-part-btn,
+html[data-ui-style='m3'] .inline-diagram__part,
+html[data-ui-style='m3'] .diagram-edge-btn {
+  border-radius: var(--md-sys-shape-corner-small, 8px);
+}
+
+html[data-ui-style='m3'] .diagram-part-btn.is-selected,
+html[data-ui-style='m3'] .inline-diagram__part.is-selected,
+html[data-ui-style='m3'] .diagram-edge-btn.is-selected {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+html[data-ui-style='m3'] .bar {
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+html[data-ui-style='m3'] .bar__fill {
+  background: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+}
+
+/* M3 Dialogs & Modal Sheets (28px Extra Large container shape) */
+html[data-ui-style='m3'] dialog,
+html[data-ui-style='m3'] .dialog,
+html[data-ui-style='m3'] .drawer,
+html[data-ui-style='m3'] .settings-dialog,
+html[data-ui-style='m3'] .sheet__panel {
+  border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* ModeSwitch as authentic Material 3 Segmented Button Row */
+html[data-ui-style='m3'] .mode-switch {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+html[data-ui-style='m3'] .mode-switch .choice-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+}
+
+html[data-ui-style='m3'] .mode-switch label {
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  border: 1px solid var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface-variant);
+  min-height: 40px;
+  padding: 6px 16px 6px 8px;
+  margin-bottom: 0;
+}
+
+html[data-ui-style='m3'] .mode-switch label:has(input:checked) {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: 1px solid var(--md-sys-color-secondary-container);
+  font-weight: 600;
+  margin-bottom: 0;
+  padding-bottom: 6px;
+}
+
+/* Choice Pills without clipping */
+html[data-ui-style='m3'] .choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: 100%;
+}
+
+html[data-ui-style='m3'] .choice-list label {
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  padding: 4px 14px 4px 6px;
+  min-height: 44px;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+html[data-ui-style='m3'] .choice-list label:has(input:checked) {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+html[data-ui-style='m3'] .badge,
+html[data-ui-style='m3'] .diagram-badge,
+html[data-ui-style='m3'] .citation-chip {
+  border-radius: var(--md-sys-shape-corner-small, 8px);
+}
+
+/* Snackbar Toaster: keep comfortably clear of edges & mobile bottom nav */
+html[data-ui-style='m3'] .toaster {
+  bottom: 16px;
+  right: 16px;
+  max-width: min(26rem, calc(100vw - 32px));
+}
+
+html[data-ui-style='m3'] .toaster__item {
+  border-radius: var(--md-sys-shape-corner-small, 8px);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  border: none;
+  box-shadow: var(--shadow-lift);
+  padding: 12px 16px;
+}
+
+@media (max-width: 639px) {
+  html[data-ui-style='m3'] .topbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  html[data-ui-style='m3'] .topbar .button {
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  html[data-ui-style='m3'] .voice-nav__panel {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  html[data-ui-style='m3'] .toaster {
+    bottom: 76px;
+  }
+
+  html[data-ui-style='m3'] .m3-appearance-card {
+    padding: var(--space-3);
+  }
+}
+
+/* Appearance Settings Section, Profile AI Box & Live Preview */
+.m3-appearance-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sheet);
+  background: var(--sheet);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.m3-appearance-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.m3-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.m3-palette-option {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.m3-palette-option.is-selected {
+  border-color: var(--teal);
+  outline: 2px solid var(--teal);
+  background: var(--teal-wash);
+}
+
+.m3-palette-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m3-palette-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.m3-live-preview {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid;
+  min-width: 0;
+  max-width: 100%;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.m3-live-preview__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m3-live-preview__nav-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.m3-live-preview__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Profile AI Analysis Card (Sidebar Profile Sheet + Profile Page) */
+.m3-ai-mode-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--md-sys-color-outline-variant, var(--rule-strong));
+  border-radius: 16px;
+  background: var(--md-sys-color-surface-container-low, var(--paper));
+  min-width: 0;
+  max-width: 100%;
+}
+
+.m3-ai-mode-details {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.875rem;
+  color: var(--md-sys-color-on-surface-variant, var(--slate));
+  display: grid;
+  gap: 4px;
+}
+
+.m3-cloud-health-box {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--md-sys-color-outline-variant, var(--rule));
+  background: var(--md-sys-color-surface-container, var(--surface));
+  font-size: 0.85rem;
+}
+
+.m3-cloud-health-box--ready {
+  border-color: var(--md-sys-color-success, var(--teal));
+  background: var(--md-sys-color-success-container, var(--teal-wash));
+  color: var(--md-sys-color-on-success-container, var(--ink));
+}
+
+.m3-cloud-health-box--warn {
+  border-color: var(--md-sys-color-warning, var(--orange));
+  background: var(--md-sys-color-warning-container, var(--orange-wash));
+  color: var(--md-sys-color-on-warning-container, var(--ink));
+}
+
+/* Component Showcase Layout */
+.m3-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Diagram card & ask form responsive containment in M3 */
+html[data-ui-style='m3'] .diagram-card__ask-row .MuiFormControl-root {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+html[data-ui-style='m3'] .diagram-card__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+/* ---------- SPECIAL DOCUMENT READER PROTECTION (§6) ----------
+   Preserve original PDF & DOCX source document layout and typography. */
+html[data-ui-style='m3'] .page-view__sheet,
+html[data-ui-style='m3'] .docx-page {
+  background: #ffffff;
+  color: #161514;
+  border-radius: 4px;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+html[data-ui-style='m3'][data-theme='dark'] .page-view__sheet {
+  background: #ffffff;
+}
+
+html[data-ui-style='m3'][data-theme='dark'] .docx-page {
+  background: #faf9f6;
+  color: #161514;
+}
+
+html[data-ui-style='m3'] .docx-page__para,
+html[data-ui-style='m3'] .docx-page__heading {
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: inherit;
+}
+
+html[data-ui-style='m3'][data-contrast='high'] .card,
+html[data-ui-style='m3'][data-contrast='high'] .diagram-card,
+html[data-ui-style='m3'][data-contrast='high'] .inline-diagram,
+html[data-ui-style='m3'][data-contrast='high'] .pathway-option,
+html[data-ui-style='m3'][data-contrast='high'] .entry,
+html[data-ui-style='m3'][data-contrast='high'] .m3-appearance-card,
+html[data-ui-style='m3'][data-contrast='high'] button,
+html[data-ui-style='m3'][data-contrast='high'] input,
+html[data-ui-style='m3'][data-contrast='high'] select {
+  border-width: 2px;
+  border-color: var(--md-sys-color-outline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ui-style='m3'] *,
+  html[data-ui-style='m3'] body {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+html[data-ui-style='m3'][data-motion='off'] *,
+html[data-ui-style='m3'][data-motion='off'] body {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}

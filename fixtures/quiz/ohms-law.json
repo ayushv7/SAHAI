@@ -1,0 +1,49 @@
+{
+  "chapter": "Ohm's Law and Circuits",
+  "pdf_sha256": "85e15d01e5ddf01a6cb9ba8ba949a636d52dde9f5a28103531bac6c775b9620c",
+  "questions": [
+    {
+      "id": "ohms-q1",
+      "topic": "Ohm's law",
+      "page": 1,
+      "prompt": "What does resistor R1 do in the circuit?",
+      "options": [
+        "Supplies 6 V energy",
+        "Limits the current flowing in the circuit",
+        "Measures resistance directly",
+        "Opens the loop permanently"
+      ],
+      "answer_index": 1,
+      "explanation": "Resistor R1 limits the current flowing in the circuit.",
+      "hint": "Look at page 1 where the role of R1 (10 ohms) is stated.",
+      "origin": "verified-fixture"
+    },
+    {
+      "id": "ohms-q2",
+      "topic": "Circuit measurements",
+      "page": 1,
+      "prompt": "How is the voltmeter connected relative to resistor R1?",
+      "options": [
+        "In parallel across resistor R1",
+        "In place of the battery",
+        "Disconnected outside the circuit",
+        "Only to the negative terminal"
+      ],
+      "answer_index": 0,
+      "explanation": "A voltmeter is connected in parallel across resistor R1 to measure potential difference.",
+      "hint": "Check how potential difference across a component is measured on page 1.",
+      "origin": "verified-fixture"
+    },
+    {
+      "id": "ohms-q3",
+      "topic": "Ohm's law",
+      "page": 2,
+      "prompt": "If potential difference across R1 is 6 V and resistance is 10 ohms, what current flows?",
+      "options": ["0.06 amperes", "0.6 amperes", "6 amperes", "60 amperes"],
+      "answer_index": 1,
+      "explanation": "When the potential difference across R1 is 6 V and R1 is 10 ohms, the current equals 0.6 amperes.",
+      "hint": "Use V = I * R on page 2.",
+      "origin": "verified-fixture"
+    }
+  ]
+}

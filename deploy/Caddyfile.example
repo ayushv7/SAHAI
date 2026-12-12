@@ -1,0 +1,15 @@
+# Example Caddy HTTPS reverse-proxy configuration for a Linux school server.
+# Adjust domain/LAN IP names cleanly; keep Ollama (127.0.0.1:11434) private on localhost.
+
+https://saha.school.local {
+	tls internal
+	reverse_proxy 127.0.0.1:8000
+}
+
+https://teacher.school.local {
+	tls internal
+	# Optional IP restriction to teacher/staff subnet:
+	# @blocked not remote_ip 192.168.10.0/24 127.0.0.1/8
+	# respond @blocked 403
+	reverse_proxy 127.0.0.1:8001
+}

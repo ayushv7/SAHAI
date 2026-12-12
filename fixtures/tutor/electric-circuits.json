@@ -1,0 +1,194 @@
+{
+  "chapter": "Electric circuits (sample chapter)",
+  "pdf_sha256": "28876083b42ddeafd2845cbe171ec8a3f4350e45aadef18801f14216499233bb",
+  "note": "Pre-written answers for the simulated tutor (TUTOR=cached). Every answer and mode (simpler, example, steps) only restates the cited pages of fixtures/chapter/electric-circuits.pdf; a mode is left out when the chapter has no grounded version of it.",
+  "answers": [
+    {
+      "id": "current",
+      "question": "What is an electric current?",
+      "variants": ["Define electric current", "What does current mean?"],
+      "answer": "An electric current is a flow of electric charge. In metal wires, the charge is carried by electrons.",
+      "pages": [1],
+      "modes": {
+        "simpler": "Current is moving charge. In a metal wire, electrons carry the charge.",
+        "example": "Electricity powers the lights and fans we use every day. In their wires, charge flows, and that flow of charge is an electric current.",
+        "steps": [
+          "In metal wires, charge is carried by electrons.",
+          "When that charge flows along the wire, the flow is an electric current.",
+          "Current is measured in amperes with an ammeter."
+        ]
+      }
+    },
+    {
+      "id": "current-unit",
+      "question": "What unit is current measured in?",
+      "variants": ["How do we measure current?", "Which instrument measures current?"],
+      "answer": "Current is measured in amperes (A) using an ammeter. The ammeter is always connected in series with the part of the circuit being measured.",
+      "pages": [1],
+      "modes": {
+        "simpler": "Current is measured in amperes, written A, using an ammeter.",
+        "example": "To measure the current in one part of a circuit, connect the ammeter in series with that part of the circuit.",
+        "steps": [
+          "Pick the part of the circuit you want to measure.",
+          "Connect the ammeter in series with that part.",
+          "Read the current in amperes (A)."
+        ]
+      }
+    },
+    {
+      "id": "closed-circuit",
+      "question": "Why does a circuit need to be closed?",
+      "variants": ["What is an electric circuit?", "Why do we need a closed path for current?"],
+      "answer": "Charge can only flow when there is a closed, unbroken path from one terminal of the cell to the other. That path is called an electric circuit.",
+      "pages": [1],
+      "modes": {
+        "simpler": "Charge needs a closed, unbroken path to flow. That path is called a circuit.",
+        "example": "A switch opens or closes the path. When the switch is open, the path from one terminal of the cell to the other is no longer closed, so no current flows.",
+        "steps": [
+          "Charge leaves one terminal of the cell.",
+          "It flows along a closed, unbroken path.",
+          "It reaches the other terminal of the cell. This path is the electric circuit."
+        ]
+      }
+    },
+    {
+      "id": "switch-open",
+      "question": "What happens when the switch is open?",
+      "variants": ["What does a switch do?", "Does current flow if the switch is off?"],
+      "answer": "A switch opens or closes the path. When it is open, the path is broken, so no current flows anywhere in a series circuit.",
+      "pages": [1],
+      "modes": {
+        "simpler": "An open switch breaks the path, so no current flows.",
+        "example": "In a series circuit, opening the switch breaks the path, so no current flows anywhere in the circuit.",
+        "steps": [
+          "The switch opens the path.",
+          "The path is now broken, so it is not a closed circuit.",
+          "In a series circuit, no current flows anywhere."
+        ]
+      }
+    },
+    {
+      "id": "potential-difference",
+      "question": "What is potential difference?",
+      "variants": ["What is voltage?", "What pushes charge around a circuit?"],
+      "answer": "Potential difference is the size of the push a cell gives to charge between two points in a circuit. It is measured in volts (V).",
+      "pages": [2],
+      "modes": {
+        "simpler": "Potential difference is the push that moves charge around a circuit. It is measured in volts.",
+        "steps": [
+          "A cell pushes charge around a circuit.",
+          "The size of the push between two points is the potential difference.",
+          "It is measured in volts (V) with a voltmeter."
+        ]
+      }
+    },
+    {
+      "id": "voltmeter",
+      "question": "How is a voltmeter connected?",
+      "variants": [
+        "How do we measure potential difference?",
+        "Where does the voltmeter go in a circuit?",
+        "How do we measure voltage?"
+      ],
+      "answer": "A voltmeter measures potential difference in volts. It is connected in parallel, across the component.",
+      "pages": [2],
+      "modes": {
+        "simpler": "Connect a voltmeter in parallel, across the component.",
+        "steps": [
+          "Pick the component.",
+          "Connect the voltmeter in parallel across the component.",
+          "Read the potential difference in volts (V)."
+        ]
+      }
+    },
+    {
+      "id": "resistance",
+      "question": "What is resistance?",
+      "variants": ["Define resistance", "What is resistance measured in?"],
+      "answer": "Resistance is how much a component opposes the flow of current. It is measured in ohms.",
+      "pages": [2],
+      "modes": {
+        "simpler": "Resistance is how much a component opposes current. It is measured in ohms.",
+        "example": "A long, thin wire opposes current more than a short, thick wire of the same metal, so it has more resistance."
+      }
+    },
+    {
+      "id": "wire-resistance",
+      "question": "Which wire has more resistance, a long thin wire or a short thick wire?",
+      "variants": [
+        "How does the length and thickness of a wire affect resistance?",
+        "Does a thin wire have more resistance?"
+      ],
+      "answer": "A long, thin wire has more resistance than a short, thick wire made of the same metal.",
+      "pages": [2],
+      "modes": {
+        "simpler": "Long and thin wire: more resistance. Short and thick wire: less resistance."
+      }
+    },
+    {
+      "id": "ohms-law",
+      "question": "What is Ohm's law?",
+      "variants": ["State Ohm's law", "What is V = IR?"],
+      "answer": "Ohm's law says that, at a constant temperature, the current through a conductor is proportional to the potential difference across it: V = IR.",
+      "pages": [2],
+      "modes": {
+        "simpler": "Potential difference equals current times resistance: V = IR.",
+        "example": "If R stays the same and V doubles, the current I doubles too.",
+        "steps": [
+          "Keep the temperature constant.",
+          "The current through a conductor is proportional to the potential difference across it.",
+          "Write this as V = IR."
+        ]
+      }
+    },
+    {
+      "id": "double-voltage",
+      "question": "What happens to the current if the voltage doubles?",
+      "variants": [
+        "If potential difference doubles what happens to current?",
+        "Does current double when voltage doubles?"
+      ],
+      "answer": "If the resistance stays the same and the potential difference doubles, the current also doubles. This follows from V = IR.",
+      "pages": [2],
+      "modes": {
+        "simpler": "Double the voltage and the current doubles, as long as the resistance stays the same.",
+        "steps": [
+          "Start from Ohm's law: V = IR.",
+          "Keep the resistance R the same.",
+          "If V doubles, the current I doubles."
+        ]
+      }
+    },
+    {
+      "id": "series",
+      "question": "How do resistances add in a series circuit?",
+      "variants": ["What is the total resistance in series?", "What is a series circuit?"],
+      "answer": "In a series circuit the components are joined end to end, so the same current flows through each one. The total resistance is the sum of the individual resistances: R = R1 + R2 + R3.",
+      "pages": [3],
+      "modes": {
+        "simpler": "In series, add the resistances together.",
+        "steps": [
+          "Join the components end to end.",
+          "The same current flows through each one.",
+          "Add the resistances: R = R1 + R2 + R3."
+        ]
+      }
+    },
+    {
+      "id": "parallel",
+      "question": "Why are homes wired in parallel?",
+      "variants": ["What is a parallel circuit?", "What is the total resistance in parallel?"],
+      "answer": "In a parallel circuit each component has its own branch across the same potential difference. The total resistance is less than the smallest branch resistance, and if one branch breaks the others keep working. That is why homes are wired in parallel.",
+      "pages": [3],
+      "modes": {
+        "simpler": "In parallel, each component has its own branch, so if one branch breaks the others keep working.",
+        "example": "Homes are wired in parallel. If one branch is broken, the others keep working.",
+        "steps": [
+          "Give each component its own branch.",
+          "Each branch has the same potential difference across it.",
+          "The total resistance is less than the smallest branch resistance."
+        ]
+      }
+    }
+  ]
+}

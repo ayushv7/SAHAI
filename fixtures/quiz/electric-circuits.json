@@ -1,0 +1,127 @@
+{
+  "chapter": "Electric circuits (sample chapter)",
+  "pdf_sha256": "28876083b42ddeafd2845cbe171ec8a3f4350e45aadef18801f14216499233bb",
+  "note": "Practice quiz for the sample chapter. Every explanation restates its page of fixtures/chapter/electric-circuits.pdf.",
+  "questions": [
+    {
+      "id": "current-what",
+      "topic": "Current",
+      "page": 1,
+      "prompt": "What is an electric current?",
+      "options": [
+        "A flow of electric charge",
+        "A store of energy inside a cell",
+        "The push that moves charge",
+        "How much a wire opposes charge"
+      ],
+      "answer_index": 0,
+      "explanation": "An electric current is a flow of electric charge."
+    },
+    {
+      "id": "current-meter",
+      "topic": "Current",
+      "page": 1,
+      "prompt": "Which instrument measures current?",
+      "options": ["Voltmeter", "Ammeter", "Switch", "Cell"],
+      "answer_index": 1,
+      "explanation": "Current is measured in amperes (A) with an ammeter."
+    },
+    {
+      "id": "ammeter-series",
+      "topic": "Current",
+      "page": 1,
+      "prompt": "How is an ammeter connected?",
+      "options": [
+        "In series with the part of the circuit being measured",
+        "In parallel across the part being measured",
+        "Across the cell only",
+        "It is not connected to the circuit"
+      ],
+      "answer_index": 0,
+      "explanation": "An ammeter is always connected in series with the part of the circuit being measured."
+    },
+    {
+      "id": "switch-open",
+      "topic": "Circuits",
+      "page": 1,
+      "prompt": "A series circuit has its switch open. What happens?",
+      "options": [
+        "No current flows anywhere in the circuit",
+        "Current flows only through the cell",
+        "The current doubles",
+        "Current flows the other way"
+      ],
+      "answer_index": 0,
+      "explanation": "When the switch is open, no current flows anywhere in a series circuit."
+    },
+    {
+      "id": "pd-unit",
+      "topic": "Potential difference",
+      "page": 2,
+      "prompt": "What is potential difference measured in?",
+      "options": ["Amperes", "Ohms", "Volts", "Electrons"],
+      "answer_index": 2,
+      "explanation": "Potential difference is measured in volts (V) with a voltmeter."
+    },
+    {
+      "id": "voltmeter-parallel",
+      "topic": "Potential difference",
+      "page": 2,
+      "prompt": "How is a voltmeter connected?",
+      "options": [
+        "In series with the component",
+        "In parallel across the component",
+        "Between two switches",
+        "It replaces the cell"
+      ],
+      "answer_index": 1,
+      "explanation": "A voltmeter is connected in parallel across the component."
+    },
+    {
+      "id": "wire-resistance",
+      "topic": "Resistance",
+      "page": 2,
+      "prompt": "Which wire has more resistance, if both are the same metal?",
+      "options": [
+        "A long, thin wire",
+        "A short, thick wire",
+        "Both have the same resistance",
+        "Neither has any resistance"
+      ],
+      "answer_index": 0,
+      "explanation": "A long, thin wire has more resistance than a short, thick wire of the same metal."
+    },
+    {
+      "id": "ohm-equation",
+      "topic": "Ohm's law",
+      "page": 2,
+      "prompt": "Which equation is Ohm's law?",
+      "options": ["V = IR", "V = I + R", "I = VR", "R = V + I"],
+      "answer_index": 0,
+      "explanation": "Ohm's law states that the current through a conductor is proportional to the potential difference across it: V = IR."
+    },
+    {
+      "id": "ohm-double",
+      "topic": "Ohm's law",
+      "page": 2,
+      "prompt": "R stays the same and V doubles. What happens to the current?",
+      "options": ["It halves", "It stays the same", "It doubles", "It becomes zero"],
+      "answer_index": 2,
+      "explanation": "If R stays the same and V doubles, the current I doubles."
+    },
+    {
+      "id": "homes-parallel",
+      "topic": "Series and parallel",
+      "page": 3,
+      "prompt": "Why are homes wired in parallel?",
+      "options": [
+        "If one branch is broken, the others keep working",
+        "It uses the least wire",
+        "The current is the same in every component",
+        "It needs no switches"
+      ],
+      "answer_index": 0,
+      "explanation": "In a parallel circuit, if one branch is broken the others keep working. Homes are wired in parallel for this reason."
+    }
+  ]
+}

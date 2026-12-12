@@ -1,0 +1,11 @@
+[Unit]
+Description=SAHA SQLite Verified Backup & Retention Prune
+
+[Service]
+Type=oneshot
+User=saha
+Group=saha
+WorkingDirectory=/opt/saha/apps/server
+EnvironmentFile=/opt/saha/apps/server/.env
+ExecStart=/opt/saha/apps/server/.venv/bin/saha-teacher backup
+ExecStartPost=/opt/saha/apps/server/.venv/bin/saha-teacher prune --days 7

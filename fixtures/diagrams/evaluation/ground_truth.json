@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "note": "Independently verified ground-truth annotations inspected directly from extracted document crops and rendered pages (never model-generated).",
+  "ohms_law_fixture_finding": "fixtures/chapter/ohms-law.pdf (pages 1-2) contains text only (0 images, 0 vector paths). Therefore, detection expects 0 figures on ohms-law.pdf and 1 visual figure on ohms_law_visual.pdf matching fixtures/diagrams/ohms-law.json (6V battery, R1 10 ohm, parallel V, series A).",
+  "detection_pages": [
+    {
+      "id": "ohms_law_visual_p1",
+      "pdf_relpath": "fixtures/diagrams/evaluation/ohms_law_visual.pdf",
+      "page": 1,
+      "expected_count": 1
+    },
+    {
+      "id": "lowres_scanned_p1",
+      "pdf_relpath": "fixtures/diagrams/evaluation/lowres_scanned_circuit.pdf",
+      "page": 1,
+      "expected_count": 1
+    },
+    {
+      "id": "ambiguous_crossing_p1",
+      "pdf_relpath": "fixtures/diagrams/evaluation/ambiguous_crossing.pdf",
+      "page": 1,
+      "expected_count": 1
+    },
+    {
+      "id": "prose_distractor_ohms_p1",
+      "pdf_relpath": "fixtures/chapter/ohms-law.pdf",
+      "page": 1,
+      "expected_count": 0
+    },
+    {
+      "id": "prose_distractor_circuits_p1",
+      "pdf_relpath": "fixtures/chapter/electric-circuits.pdf",
+      "page": 1,
+      "expected_count": 0
+    },
+    {
+      "id": "lab2_real_p1",
+      "optional_data_file": "apps/server/data/files/40f91761f4ab4e4bb9b7b123e1c85970.pdf",
+      "page": 1,
+      "expected_count": 2
+    },
+    {
+      "id": "sl01_real_p11",
+      "optional_data_file": "apps/server/data/files/c08736ef350e4268ae1f67de6df0419d.pdf",
+      "page": 11,
+      "expected_count": 2
+    },
+    {
+      "id": "sl01_real_p25",
+      "optional_data_file": "apps/server/data/files/c08736ef350e4268ae1f67de6df0419d.pdf",
+      "page": 25,
+      "expected_count": 7
+    }
+  ],
+  "cases": [
+    {
+      "id": "lab2_series_circuit",
+      "category": "electrical_circuit",
+      "expected_domains": ["circuit"],
+      "source_kind": "crop_png",
+      "path": "fixtures/diagrams/evaluation/crops/lab2_p1-d1.png",
+      "caption": "FIG. 1: Schematics of circuits illustrating resistors connected in series.",
+      "expected_ocr_tokens": ["V", "R", "R"],
+      "expected_components": [
+        {
+          "id": "v_source",
+          "terms": ["v", "battery", "voltage", "source", "cell"],
+          "kind": ["battery", "cell"]
+        },
+        { "id": "r1", "terms": ["r1", "resistor 1", "resistor"], "kind": ["resistor"] },
+        { "id": "r2", "terms": ["r2", "resistor 2", "resistor"], "kind": ["resistor"] }
+      ],
+      "expected_edges": [
+        ["v_source", "r1"],
+        ["r1", "r2"],
+        ["r2", "v_source"]
+      ],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": false
+    },
+    {
+      "id": "ohms_law_6v_visual",
+      "category": "ohms_law_circuit",
+      "expected_domains": ["circuit"],
+      "source_kind": "pdf_page",
+      "path": "fixtures/diagrams/evaluation/ohms_law_visual.pdf",
+      "page": 1,
+      "expected_ocr_tokens": ["6", "V", "R1", "10", "Ohm", "A"],
+      "expected_components": [
+        {
+          "id": "battery",
+          "terms": ["6 v", "6v", "battery", "cell", "voltage source"],
+          "kind": ["battery", "cell"]
+        },
+        { "id": "r1", "terms": ["r1", "10 ohm", "10", "resistor"], "kind": ["resistor"] },
+        { "id": "voltmeter", "terms": ["voltmeter", "v"], "kind": ["voltmeter"] },
+        { "id": "ammeter", "terms": ["ammeter", "a"], "kind": ["ammeter"] }
+      ],
+      "expected_edges": [
+        ["battery", "r1"],
+        ["r1", "ammeter"],
+        ["ammeter", "battery"],
+        ["r1", "voltmeter"]
+      ],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": false
+    },
+    {
+      "id": "jalsentry_flowchart",
+      "category": "flowchart",
+      "expected_domains": ["flowchart", "process"],
+      "source_kind": "crop_png",
+      "path": "fixtures/diagrams/evaluation/crops/jalsentry_p15-d1.png",
+      "caption": "Fig. 1.1 End-to-end JalSentry incident lifecycle",
+      "expected_ocr_tokens": [
+        "Report",
+        "Identify",
+        "Evidence",
+        "Group",
+        "Prioritise",
+        "Assign",
+        "Verify",
+        "Remediate",
+        "Close"
+      ],
+      "expected_components": [
+        {
+          "id": "s1",
+          "terms": ["report", "1.", "citizen"],
+          "kind": ["process", "start_end", "block", "node"]
+        },
+        { "id": "s2", "terms": ["identify", "qr", "gps"], "kind": ["process", "block", "node"] },
+        {
+          "id": "s3",
+          "terms": ["evidence", "photo", "severity"],
+          "kind": ["process", "block", "node"]
+        },
+        { "id": "s4", "terms": ["group", "cluster", "150"], "kind": ["process", "block", "node"] },
+        {
+          "id": "s5",
+          "terms": ["prioritise", "5-factor", "sla"],
+          "kind": ["process", "block", "node"]
+        },
+        {
+          "id": "s6",
+          "terms": ["assign", "dispatch", "ranking"],
+          "kind": ["process", "block", "node"]
+        },
+        {
+          "id": "s7",
+          "terms": ["verify", "ftk", "bis"],
+          "kind": ["process", "decision", "block", "node"]
+        },
+        {
+          "id": "s8",
+          "terms": ["remediate", "chlorinate", "repair"],
+          "kind": ["process", "block", "node"]
+        },
+        {
+          "id": "s9",
+          "terms": ["close", "sign-off", "notified"],
+          "kind": ["process", "start_end", "block", "node"]
+        }
+      ],
+      "expected_edges": [
+        ["s1", "s2"],
+        ["s2", "s3"],
+        ["s3", "s4"],
+        ["s4", "s5"],
+        ["s5", "s6"],
+        ["s6", "s7"],
+        ["s7", "s8"],
+        ["s8", "s9"]
+      ],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": false
+    },
+    {
+      "id": "proposal_block_pipeline",
+      "category": "block_diagram",
+      "expected_domains": ["block", "process", "flowchart"],
+      "source_kind": "crop_png",
+      "path": "fixtures/diagrams/evaluation/crops/proposal_p4-d1.png",
+      "caption": "Figure 2: Four-stage technical pipeline separating multimodal graph extraction from deterministic OCR",
+      "expected_ocr_tokens": [
+        "Upload",
+        "Dual",
+        "Extraction",
+        "Verifier",
+        "Engine",
+        "Explorer",
+        "WCAG"
+      ],
+      "expected_components": [
+        {
+          "id": "b1",
+          "terms": ["upload ui", "1.", "ncert figure"],
+          "kind": ["block", "process", "node", "start_end"]
+        },
+        {
+          "id": "b2",
+          "terms": ["dual extraction", "2.", "gemini", "ocr"],
+          "kind": ["block", "process", "node"]
+        },
+        {
+          "id": "b3",
+          "terms": ["verifier engine", "3.", "fuzzy"],
+          "kind": ["block", "process", "node"]
+        },
+        {
+          "id": "b4",
+          "terms": ["wcag", "explorer", "4.", "aria"],
+          "kind": ["block", "process", "node", "start_end"]
+        }
+      ],
+      "expected_edges": [
+        ["b1", "b2"],
+        ["b2", "b3"],
+        ["b3", "b4"]
+      ],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": false
+    },
+    {
+      "id": "sl01_resistance_graph",
+      "category": "chart_or_graph",
+      "expected_domains": ["graph", "chart"],
+      "source_kind": "crop_png",
+      "path": "fixtures/diagrams/evaluation/crops/sl01_p11-d1.png",
+      "caption": "Fig. 1.6 Variation of resistance with temperature",
+      "expected_ocr_tokens": ["Resistance", "Actual", "R0", "Rt"],
+      "expected_components": [
+        {
+          "id": "y_axis",
+          "terms": ["resistance", "axis", "vertical", "r0"],
+          "kind": ["axis", "label", "point", "structure"]
+        },
+        {
+          "id": "actual",
+          "terms": ["actual", "curve", "line", "point a", "a"],
+          "kind": ["point", "ray", "axis", "structure", "label"]
+        },
+        {
+          "id": "temp",
+          "terms": ["234.5", "temperature", "t", "axis", "horizontal"],
+          "kind": ["axis", "point", "label"]
+        }
+      ],
+      "expected_edges": [],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": true
+    },
+    {
+      "id": "lab2_power_multimeter_technical",
+      "category": "labeled_technical_illustration",
+      "expected_domains": ["technical", "block", "other", "circuit"],
+      "source_kind": "crop_png",
+      "path": "fixtures/diagrams/evaluation/crops/lab2_p3-d3.png",
+      "caption": "FIG. 5: The DC power supply (left) and the digital multimeter (right).",
+      "expected_ocr_tokens": [
+        "HY1803D",
+        "DC",
+        "POWER",
+        "SUPPLY",
+        "CURRENT",
+        "VOLTAGE",
+        "FLUKE",
+        "HOLD",
+        "COM"
+      ],
+      "expected_components": [
+        {
+          "id": "psu",
+          "terms": ["power supply", "hy1803d", "dc power", "04.5"],
+          "kind": ["battery", "block", "structure", "other"]
+        },
+        {
+          "id": "dmm",
+          "terms": ["multimeter", "fluke", "meter", "digital"],
+          "kind": ["ammeter", "voltmeter", "block", "structure", "other"]
+        },
+        {
+          "id": "controls",
+          "terms": ["current", "voltage", "knob", "dial", "com", "terminal", "switch"],
+          "kind": ["label", "switch", "junction", "structure", "other"]
+        }
+      ],
+      "expected_edges": [],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": false
+    },
+    {
+      "id": "lowres_scanned_circuit",
+      "category": "low_resolution_scanned",
+      "expected_domains": ["circuit"],
+      "source_kind": "pdf_page",
+      "path": "fixtures/diagrams/evaluation/lowres_scanned_circuit.pdf",
+      "page": 1,
+      "candidate_index": 0,
+      "expected_ocr_tokens": ["V", "R"],
+      "expected_components": [
+        {
+          "id": "v_src",
+          "terms": ["v", "battery", "voltage", "source", "cell"],
+          "kind": ["battery", "cell"]
+        },
+        { "id": "r1", "terms": ["r1", "resistor"], "kind": ["resistor"] },
+        { "id": "r2", "terms": ["r2", "resistor"], "kind": ["resistor"] }
+      ],
+      "expected_edges": [
+        ["v_src", "r1"],
+        ["r1", "r2"]
+      ],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": false
+    },
+    {
+      "id": "sl01_crossing_wires",
+      "category": "crossing_lines",
+      "expected_domains": ["circuit"],
+      "source_kind": "crop_png",
+      "path": "fixtures/diagrams/evaluation/crops/sl01_p25-d2.png",
+      "caption": "Fig. 1.27 Crossing conductors with bridge arc between 8 ohm and 12 ohm resistors and 24V battery",
+      "expected_ocr_tokens": ["24V", "8", "12", "Fig"],
+      "expected_components": [
+        {
+          "id": "bat",
+          "terms": ["24v", "24", "battery", "cell", "voltage"],
+          "kind": ["battery", "cell"]
+        },
+        { "id": "r8", "terms": ["8", "8 ohm", "resistor"], "kind": ["resistor"] },
+        { "id": "r12", "terms": ["12", "12 ohm", "resistor"], "kind": ["resistor"] }
+      ],
+      "expected_edges": [
+        ["bat", "r8"],
+        ["bat", "r12"]
+      ],
+      "forbidden_verified_edges": [],
+      "expect_uncertainty": true
+    },
+    {
+      "id": "ambiguous_crossing_circuit",
+      "category": "ambiguous_connections",
+      "expected_domains": ["circuit", "technical", "other"],
+      "source_kind": "pdf_page",
+      "path": "fixtures/diagrams/evaluation/ambiguous_crossing.pdf",
+      "page": 1,
+      "expected_ocr_tokens": ["12V", "R1", "L1", "R2"],
+      "expected_components": [
+        {
+          "id": "src",
+          "terms": ["12v", "12", "battery", "source"],
+          "kind": ["battery", "block", "other", "cell"]
+        },
+        { "id": "r1", "terms": ["r1", "resistor"], "kind": ["resistor", "block", "other"] },
+        {
+          "id": "l1",
+          "terms": ["l1", "load", "lamp", "bulb"],
+          "kind": ["bulb", "block", "other", "resistor"]
+        },
+        { "id": "r2", "terms": ["r2", "resistor"], "kind": ["resistor", "block", "other"] }
+      ],
+      "expected_edges": [
+        ["src", "l1"],
+        ["src", "r2"],
+        ["r1", "r2"],
+        ["r2", "l1"]
+      ],
+      "forbidden_verified_edges": [["src", "r1"]],
+      "expect_uncertainty": true
+    }
+  ]
+}

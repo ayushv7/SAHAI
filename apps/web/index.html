@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A7F6F" />
+    <meta
+      name="description"
+      content="SAHA: offline-first, accessible learning for Indian schools."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>SAHA</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('saha.profile') || localStorage.getItem('saha.settings');
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          var s = parsed && parsed.state ? parsed.state : parsed;
+          if (!s || typeof s !== 'object') return;
+          var d = document.documentElement.dataset;
+          if (s.uiStyle === 'm3' || s.uiStyle === 'classic') d.uiStyle = s.uiStyle;
+          if (s.m3Palette) d.m3Palette = s.m3Palette;
+          var theme = s.theme || 'system';
+          if (theme === 'system') {
+            var dark =
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            d.theme = dark ? 'dark' : 'light';
+          } else if (theme === 'light' || theme === 'dark') {
+            d.theme = theme;
+          }
+          if (s.contrast) d.contrast = s.contrast;
+          if (s.textSize) d.textSize = s.textSize;
+          if (s.textLevel) d.sensoryText = String(s.textLevel);
+          if (s.highlightLevel) d.sensoryHighlight = String(s.highlightLevel);
+          if (s.contrastLevel) d.sensoryContrast = String(s.contrastLevel);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

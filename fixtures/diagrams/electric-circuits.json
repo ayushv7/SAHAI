@@ -1,0 +1,142 @@
+{
+  "chapter": "Electric circuits (sample chapter)",
+  "pdf_sha256": "28876083b42ddeafd2845cbe171ec8a3f4350e45aadef18801f14216499233bb",
+  "note": "Pre-verified circuit graph for the simulated DiagramExtractor (DIAGRAM=preverified). Coordinates are 0-100 on a square canvas, y grows downwards. Every detail restates its page of the sample PDF. R2's label is deliberately unverified to demonstrate the warning.",
+  "diagrams": [
+    {
+      "id": "parallel-circuit",
+      "title": "Circuit with a switch, a bulb and two resistors in parallel",
+      "page": 3,
+      "summary": "A cell, a switch and a bulb in series, with resistors R1 and R2 in parallel.",
+      "nodes": [
+        {
+          "id": "cell",
+          "kind": "cell",
+          "label": "Cell",
+          "x": 10,
+          "y": 50,
+          "verified": true,
+          "page": 2,
+          "detail": "A cell pushes charge around a circuit.",
+          "label_short": "Cell"
+        },
+        {
+          "id": "switch",
+          "kind": "switch",
+          "label": "Switch",
+          "x": 35,
+          "y": 15,
+          "verified": true,
+          "page": 1,
+          "detail": "A switch opens or closes the path. When the switch is open, no current flows anywhere in a series circuit.",
+          "label_short": "Switch"
+        },
+        {
+          "id": "junction-top",
+          "kind": "junction",
+          "label": "Junction where the branches split",
+          "x": 65,
+          "y": 15,
+          "verified": true,
+          "page": 3,
+          "detail": "In a parallel circuit each component has its own branch across the same potential difference.",
+          "label_short": ""
+        },
+        {
+          "id": "r1",
+          "kind": "resistor",
+          "label": "Resistor R1",
+          "x": 65,
+          "y": 50,
+          "verified": true,
+          "page": 3,
+          "detail": "In a parallel circuit each component has its own branch across the same potential difference.",
+          "label_short": "R1"
+        },
+        {
+          "id": "r2",
+          "kind": "resistor",
+          "label": "Resistor R2, 4 ohms",
+          "x": 90,
+          "y": 50,
+          "verified": false,
+          "page": 3,
+          "detail": "The total resistance is less than the smallest branch resistance, and if one branch is broken the others keep working.",
+          "label_short": "R2 = 4 Ω"
+        },
+        {
+          "id": "junction-bottom",
+          "kind": "junction",
+          "label": "Junction where the branches join",
+          "x": 65,
+          "y": 85,
+          "verified": true,
+          "page": 3,
+          "detail": "In a parallel circuit each component has its own branch across the same potential difference.",
+          "label_short": ""
+        },
+        {
+          "id": "bulb",
+          "kind": "bulb",
+          "label": "Bulb",
+          "x": 35,
+          "y": 85,
+          "verified": true,
+          "page": 1,
+          "detail": "Electricity powers the lights, fans and pumps we use every day.",
+          "label_short": "Bulb"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "cell",
+          "target": "switch",
+          "via": [[10, 15]]
+        },
+        {
+          "id": "e2",
+          "source": "switch",
+          "target": "junction-top",
+          "via": []
+        },
+        {
+          "id": "e3",
+          "source": "junction-top",
+          "target": "r1",
+          "via": []
+        },
+        {
+          "id": "e4",
+          "source": "junction-top",
+          "target": "r2",
+          "via": [[90, 15]]
+        },
+        {
+          "id": "e5",
+          "source": "r1",
+          "target": "junction-bottom",
+          "via": []
+        },
+        {
+          "id": "e6",
+          "source": "r2",
+          "target": "junction-bottom",
+          "via": [[90, 85]]
+        },
+        {
+          "id": "e7",
+          "source": "junction-bottom",
+          "target": "bulb",
+          "via": []
+        },
+        {
+          "id": "e8",
+          "source": "bulb",
+          "target": "cell",
+          "via": [[10, 85]]
+        }
+      ]
+    }
+  ]
+}

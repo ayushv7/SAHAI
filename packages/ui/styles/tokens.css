@@ -1,0 +1,307 @@
+/* SAHA design tokens: "subtle paper" (see DESIGN.md). Every text pairing meets WCAG 2.2 AA on
+   --paper, --sheet and --surface; teal text on --surface uses --teal-ink. */
+:root {
+  --paper: #f8f6f1; /* the page */
+  --sheet: #fffefb; /* cards and panels */
+  --surface: #f3f1ea; /* tinted callouts */
+  --surface-raised: var(--sheet);
+  --ink: #1c1f24;
+  --slate: #55595f; /* graphite: secondary text */
+  --rule: #e6e1d6; /* hairlines */
+  --rule-strong: #cfc8b8; /* borders that must stay visible */
+  --teal: #0a7f6f;
+  --teal-ink: #086a5d; /* teal for text and links on --surface */
+  --teal-wash: #e6f2ef;
+  --orange: #c2410c;
+  --orange-wash: #fdf1ea;
+  --focus: #1c1f24;
+  --focus-halo: #f8f6f1;
+  --shadow-sheet: 0 1px 0 var(--rule), 0 8px 24px rgb(28 31 36 / 0.06);
+  --shadow-lift: 0 1px 0 var(--rule), 0 16px 40px rgb(28 31 36 / 0.1);
+  --backdrop: rgb(28 31 36 / 0.45);
+  /* Text on solid fills. */
+  --on-teal: #ffffff;
+  --on-orange: #ffffff;
+  --orange-strong: #9a3412;
+  /* The caption box stays dark in every theme. */
+  --captions-bg: #1c1f24;
+  --captions-fg: #f8f6f1;
+  --captions-muted: #d1d5db;
+  --captions-accent: #9fe3d6;
+  /* Highlights: key terms, search matches, the cited sentence flash. */
+  --mark-bg: #fde68a;
+  --mark-fg: #1c1f24;
+  /* The soft wash on a correct quiz answer. */
+  --success-wash: #e6f2ef;
+  --radius-sheet: 7px;
+  --texture-opacity: 0.045;
+
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type scale (1.25), driven by --text-scale from the settings panel. */
+  --text-scale: 1;
+  /* Type scale: body 17–18px; serif headings 44 / 32 / 24. */
+  --step--1: calc(0.875rem * var(--text-scale));
+  --step-0: calc(clamp(1.0625rem, 1rem + 0.2vw, 1.125rem) * var(--text-scale));
+  --step-1: calc(1.25rem * var(--text-scale));
+  --step-2: calc(1.5rem * var(--text-scale));
+  --step-3: calc(2rem * var(--text-scale));
+  --step-4: calc(2.75rem * var(--text-scale));
+  --caption-scale: 1;
+  --caption-size: calc(1.75rem * var(--text-scale) * var(--caption-scale));
+
+  --leading: 1.6;
+  --tracking: 0;
+  --word-spacing: 0;
+  --paragraph-gap: 1em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --measure: 70ch;
+  --page-width: 85rem; /* 1360px */
+  --sidebar: 264px;
+  --rail: 72px;
+  --radius: 4px;
+  --border: 1px solid var(--rule);
+  --focus-ring: 0 0 0 2px var(--focus-halo), 0 0 0 5px var(--focus);
+  --duration: 200ms;
+  /* Motion tokens (SPEC): 120 / 200 / 320 / 480 ms; ease-out to enter, ease-in to exit. */
+  --dur-xs: 120ms;
+  --dur-sm: 200ms;
+  --dur-md: 320ms;
+  --dur-lg: 480ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  /* 1 when things may move; 0 in Reduced (fades only). */
+  --move: 1;
+}
+
+/* Settings panel: text size (plus granular 1..5 sensory scale) */
+:root[data-text-size='large'] {
+  --text-scale: 1.2;
+}
+:root[data-text-size='x-large'] {
+  --text-scale: 1.45;
+}
+:root[data-sensory-text='1'] {
+  --text-scale: 0.94;
+}
+:root[data-sensory-text='2'] {
+  --text-scale: 1;
+}
+:root[data-sensory-text='3'] {
+  --text-scale: 1.15;
+}
+:root[data-sensory-text='4'] {
+  --text-scale: 1.3;
+}
+:root[data-sensory-text='5'] {
+  --text-scale: 1.48;
+}
+
+/* Granular highlight intensity (1 = calm low-glare underline tint .. 5 = bold outline) */
+:root {
+  --mark-outline: none;
+  --mark-weight: inherit;
+}
+:root[data-sensory-highlight='1'] {
+  --mark-bg: rgb(10 127 111 / 0.08);
+  --mark-fg: var(--ink);
+  --mark-outline: 1px solid rgb(10 127 111 / 0.35);
+}
+:root[data-sensory-highlight='2'] {
+  --mark-bg: #e6f2ef;
+  --mark-fg: #132a25;
+  --mark-outline: none;
+}
+:root[data-sensory-highlight='3'] {
+  --mark-bg: #fde68a;
+  --mark-fg: #1c1f24;
+  --mark-outline: none;
+}
+:root[data-sensory-highlight='4'] {
+  --mark-bg: #fcd34d;
+  --mark-fg: #111317;
+  --mark-outline: 1px solid #92400e;
+  --mark-weight: 600;
+}
+:root[data-sensory-highlight='5'] {
+  --mark-bg: #fde047;
+  --mark-fg: #000000;
+  --mark-outline: 2px solid #000000;
+  --mark-weight: 700;
+}
+:root[data-theme='dark'][data-sensory-highlight='1'] {
+  --mark-bg: rgb(95 208 186 / 0.12);
+  --mark-fg: #ece7dc;
+  --mark-outline: 1px solid rgb(95 208 186 / 0.4);
+}
+:root[data-theme='dark'][data-sensory-highlight='2'] {
+  --mark-bg: #1e3b35;
+  --mark-fg: #eef7f5;
+}
+
+/* Soft glare-reduced & stepped contrast levels (1 = muted low glare .. 5 = WCAG high contrast) */
+:root[data-sensory-contrast='1'] {
+  --paper: #efeae1;
+  --sheet: #f4f0e8;
+  --surface: #e8e2d6;
+  --ink: #2c3138;
+  --slate: #5c6168;
+  --rule: #ddd6c8;
+  --rule-strong: #c8bfae;
+}
+:root[data-sensory-contrast='3'] {
+  --slate: #3b4047;
+  --rule: #cfc7b5;
+  --rule-strong: #9c9380;
+}
+:root[data-sensory-contrast='4'] {
+  --paper: #fcfbf8;
+  --sheet: #ffffff;
+  --surface: #f1efe8;
+  --ink: #101216;
+  --slate: #2b3036;
+  --rule: #8e8777;
+  --rule-strong: #373c44;
+  --teal: #066356;
+  --teal-ink: #055247;
+}
+:root[data-theme='dark'][data-sensory-contrast='1'] {
+  --paper: #1e2024;
+  --sheet: #24272c;
+  --surface: #2c3036;
+  --ink: #dbd5c9;
+  --slate: #a4a8b0;
+}
+:root[data-theme='dark'][data-sensory-contrast='4'] {
+  --paper: #0f1114;
+  --sheet: #17191d;
+  --ink: #f8f6f0;
+  --slate: #d1d5db;
+  --rule: #6b7280;
+  --rule-strong: #9ca3af;
+}
+
+/* Settings panel: caption size (multiplies the text size) */
+:root[data-caption-size='large'] {
+  --caption-scale: 1.3;
+}
+:root[data-caption-size='x-large'] {
+  --caption-scale: 1.65;
+}
+
+/* Settings panel: spacing (WCAG 1.4.12 text spacing values) */
+:root[data-spacing='wide'] {
+  --leading: 1.8;
+  --tracking: 0.12em;
+  --word-spacing: 0.16em;
+  --paragraph-gap: 2em;
+}
+:root[data-reading-width='narrow'] {
+  --measure: 52ch;
+}
+:root[data-reading-width='wide'] {
+  --measure: 88ch;
+}
+
+/* Settings panel: high contrast */
+:root[data-contrast='high'] {
+  /* High contrast overrides paper: pure white and black, no texture, no warm tint, no shadows. */
+  --paper: #ffffff;
+  --sheet: #ffffff;
+  --surface: #ffffff;
+  --rule-strong: #000000;
+  --shadow-sheet: none;
+  --texture-opacity: 0;
+  --ink: #000000;
+  --slate: #1f2937;
+  --rule: #000000;
+  --teal: #065f52;
+  --teal-ink: #065f52;
+  --teal-wash: #ffffff;
+  --orange: #9a3412;
+  --orange-wash: #ffffff;
+  --border: 2px solid var(--rule);
+}
+
+/* Dyslexia-friendly keeps the warm paper (it helps) but drops ruled lines, widens spacing and
+   shortens lines. */
+:root[data-dyslexia='true'] {
+  --leading: 1.8;
+  --tracking: 0.05em;
+  --word-spacing: 0.16em;
+  --paragraph-gap: 1.5em;
+  --measure: 60ch;
+}
+
+/* Motion levels, set by the shell on <html data-motion>. */
+:root[data-motion='reduced'] {
+  --move: 0;
+}
+:root[data-motion='off'] {
+  --move: 0;
+  --duration: 0ms;
+  --dur-xs: 0ms;
+  --dur-sm: 0ms;
+  --dur-md: 0ms;
+  --dur-lg: 0ms;
+}
+
+/* Dark paper: the same calm, warm feel at night. Every text pairing meets WCAG 2.2 AA. */
+:root[data-theme='dark'] {
+  --paper: #16181b;
+  --sheet: #1e2024;
+  --surface: #25282d;
+  --ink: #ece7dc;
+  --slate: #adb1b8;
+  --rule: #34373d;
+  --rule-strong: #50545b;
+  --teal: #3ebba4;
+  --teal-ink: #5fd0ba;
+  --teal-wash: #173a34;
+  --orange: #f29a66;
+  --orange-wash: #3a2419;
+  --orange-strong: #f6b48d;
+  --focus: #ece7dc;
+  --focus-halo: #16181b;
+  --on-teal: #0f1715;
+  --on-orange: #1a0f08;
+  --shadow-sheet: 0 1px 0 var(--rule), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 1px 0 var(--rule), 0 16px 40px rgb(0 0 0 / 0.5);
+  --backdrop: rgb(0 0 0 / 0.6);
+  --captions-bg: #0d0e10;
+  --captions-fg: #f2eee6;
+  --captions-muted: #c9ccd1;
+  --mark-bg: #e9d27a;
+  --success-wash: #173a34;
+  --texture-opacity: 0.03;
+}
+/* High contrast wins over either theme: pure black on white, or white on black in dark. */
+:root[data-theme='dark'][data-contrast='high'] {
+  --paper: #000000;
+  --sheet: #000000;
+  --surface: #000000;
+  --ink: #ffffff;
+  --slate: #e5e5e5;
+  --rule: #ffffff;
+  --rule-strong: #ffffff;
+  --teal: #7ce0cd;
+  --teal-ink: #7ce0cd;
+  --teal-wash: #000000;
+  --orange: #ffb38a;
+  --orange-wash: #000000;
+  --focus: #ffffff;
+  --shadow-sheet: none;
+  --shadow-lift: none;
+  --texture-opacity: 0;
+}
