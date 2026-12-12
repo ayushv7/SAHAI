@@ -96,7 +96,23 @@ This starts the student app on http://localhost:5173, the teacher console on
 http://localhost:5174, and both servers. QR codes in development point to the student app on
 port 5173. The service worker (offline reloads) only runs in a production build.
 
+These prerequisites are enough to run the default demo. **Ollama and a Whisper model are not
+required to start SAHA**: the defaults use scripted captions and cached tutor answers. Install
+additional local tools only when enabling the corresponding capability:
+
+| Capability | Additional requirement | Configuration and setup |
+| --- | --- | --- |
+| Local live captions | Download the Whisper model once on the server; after that, it can run offline. | Set `SPEECH=whisper` in `apps/server/.env`; see [Local Whisper setup](docs/LOCAL_SPEECH_SETUP.md). |
+| Local AI tutor | Install and run Ollama, then pull the configured model. | Set `TUTOR=ollama` in `apps/server/.env`; see [Local AI setup](docs/LOCAL_AI_SETUP.md). |
+| OCR for scanned PDFs and diagram checks | Install Tesseract and the language data you need. Selectable PDF text does not need OCR. | See [ULR and OCR](docs/ULR_AND_OCR.md) and [Local AI setup](docs/LOCAL_AI_SETUP.md). |
+
+The starter values for these options are documented in [`apps/server/.env.example`](apps/server/.env.example).
+After changing them, restart the server processes.
+
 ### School-server mode
+
+For this mode, install Docker with the Compose plugin and replace the example address below with
+the school computer's LAN address:
 
 ```sh
 LAN_HOST=192.168.1.20 docker compose up --build   # this machine's LAN address
